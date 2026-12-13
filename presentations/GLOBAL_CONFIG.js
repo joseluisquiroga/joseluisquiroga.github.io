@@ -1,6 +1,4 @@
 
-import OBSWebSocket from 'obs-websocket-js';
-
 export const gvar = {};
 
 export function init_obs_conf(){
@@ -9,6 +7,99 @@ export function init_obs_conf(){
 	gvar.OBS_CONFIG.password = 'msJqnxsD3NGIYVPR';
 	gvar.OBS_CONFIG.rojo = 'CEL_ROJO_WEB';
 	gvar.OBS_CONFIG.rojo_ninja_id = 'wantPoseqT';
+
+	gvar.OBS_VIDEO = {};
+	gvar.OBS_VIDEO.profile = 'VIDEO_YOUTUBE';
+	gvar.OBS_VIDEO.scenes = 'HORIZO_SCENES';
+
+	gvar.OBS_SHORT = {};
+	gvar.OBS_SHORT.profile = 'SHORT_YOUTUBE';
+	gvar.OBS_SHORT.scenes = 'VERT_SCENES';
+}
+
+export async function obs_get_connection(){
+	if(gvar.obs_wsocket == null){
+		try {
+			const { default: OBSWebSocket } = await import('obs-websocket-js');
+			gvar.obs_wsocket = new OBSWebSocket();
+			gvar.obs_connected = false;
+
+			gvar.obs_wsocket.on('ConnectionOpened', () => {
+				gvar.obs_connected = true;
+				console.log('Connected to obs.');
+			});
+
+			gvar.obs_wsocket.on('ConnectionClosed', () => {
+				gvar.obs_connected = false;
+				console.log('LOst connection to obs.');
+			});
+		} catch(err){
+			console.error('Error. Cannot init gvar.obs_wsocket:', err.message || err);
+		}
+	}
+	const obs = gvar.obs_wsocket;
+
+	let ii = 0;
+	for(ii = 0; ii < 10; ii++){
+		try {
+			if(! gvar.obs_connected){
+				await obs.connect(gvar.OBS_CONFIG.address, gvar.OBS_CONFIG.password);
+			}
+			const resp = await obs.call('GetVersion');
+			console.log('OBS conecction ok. versión:', resp.obsVersion);
+			return obs;
+		} catch (err) {
+			console.warn('obs socket failed:', err.message);
+			gvar.obs_connected = false;
+			try { await obs.disconnect(); } catch(err){ console.warn('obs DISCONNECT socket failed:', err.message); }
+		}
+	}
+	console.error('obs not responding');
+	return null;
+}
+
+export async function obs_change_scene(act) {
+	if(act == null){ console.error(`act == null`); }
+	if(act.sce == null){ console.error(`act.sce == null`); }
+
+	try {
+		const nam_sc = act.sce;
+		const obs = await obs_get_connection();
+
+		await obs.call('SetCurrentProgramScene', {
+			sceneName: nam_sc
+		});
+
+		console.log(`Changed to scene: "${nam_sc}"`);
+
+	} catch (error) {
+		console.error('Error while trying to change scene:', error.message || error);
+	}
+}
+
+export async function obs_start_recording() {
+	try {
+		const obs = await obs_get_connection();
+
+		await obs.call('StartRecord');
+		console.log('Recording started');
+
+	} catch (err) {
+		console.error('Error with obs:', err.message);
+	}
+}
+
+export async function obs_stop_recording() {
+	try {
+		const obs = await obs_get_connection();
+		const response = await obs.call('StopRecord');
+
+		console.log('Recording stopped');
+		console.log('Saved file:', response.outputPath);
+
+	} catch (err) {
+		console.error('Error with obs:', err.message);
+	}
 }
 
 export function init_carla_conf(){
@@ -140,86 +231,6 @@ export function init_cursor(){
 		dv_cursor.style.left = e.clientX + "px";
 		dv_cursor.style.top = e.clientY + "px";
 	});
-}
-
-export async function obs_get_connection(){
-	if(gvar.obs_wsocket == null){
-		gvar.obs_wsocket = new OBSWebSocket();
-		gvar.obs_connected = false;
-
-		gvar.obs_wsocket.on('ConnectionOpened', () => {
-			gvar.obs_connected = true;
-			console.log('Connected to obs.');
-		});
-
-		gvar.obs_wsocket.on('ConnectionClosed', () => {
-			gvar.obs_connected = false;
-			console.log('LOst connection to obs.');
-		});
-	}
-	const obs = gvar.obs_wsocket;
-
-	let ii = 0;
-	for(ii = 0; ii < 10; ii++){
-		try {
-			if(! gvar.obs_connected){
-				await obs.connect(gvar.OBS_CONFIG.address, gvar.OBS_CONFIG.password);
-			}
-			const resp = await obs.call('GetVersion');
-			console.log('OBS conecction ok. versión:', resp.obsVersion);
-			return obs;
-		} catch (err) {
-			console.warn('obs socket failed:', err.message);
-			gvar.obs_connected = false;
-			try { await obs.disconnect(); } catch(err){ console.warn('obs DISCONNECT socket failed:', err.message); }
-		}
-	}
-	console.error('obs not responding');
-	return null;
-}
-
-export async function obs_change_scene(act) {
-	if(act == null){ console.error(`act == null`); }
-	if(act.sce == null){ console.error(`act.sce == null`); }
-
-	try {
-		const nam_sc = act.sce;
-		const obs = await obs_get_connection();
-
-		await obs.call('SetCurrentProgramScene', {
-			sceneName: nam_sc
-		});
-
-		console.log(`Changed to scene: "${nam_sc}"`);
-
-	} catch (error) {
-		console.error('Error while trying to change scene:', error.message || error);
-	}
-}
-
-export async function obs_start_recording() {
-	try {
-		const obs = await obs_get_connection();
-
-		await obs.call('StartRecord');
-		console.log('Recording started');
-
-	} catch (err) {
-		console.error('Error with obs:', err.message);
-	}
-}
-
-export async function obs_stop_recording() {
-	try {
-		const obs = await obs_get_connection();
-		const response = await obs.call('StopRecord');
-
-		console.log('Recording stopped');
-		console.log('Saved file:', response.outputPath);
-
-	} catch (err) {
-		console.error('Error with obs:', err.message);
-	}
 }
 
 export function stringify_no_cycles(obj) {

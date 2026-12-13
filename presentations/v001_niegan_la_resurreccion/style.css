@@ -212,3 +212,12 @@ button:hover {
   z-index: 99999;
   display: none;             /* Oculto hasta que el mouse se mueva */
 }
+
+.verse-title {
+	color: #ffff00;
+}
+
+.verse-text {
+	color: #cfd1ff;
+}
+

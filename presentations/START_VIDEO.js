@@ -120,15 +120,12 @@ async function main() {
 		carla.unref();
 	}, 3000);
 
-
-	if (phoneIP) {
-		console.log('⏳ Waiting 3 seconds for OBS WebSocket server to initialize...');
-		setTimeout(() => {
-			update_obs_source_url(phoneIP);
-		}, 3000);
-	}
-
 	setTimeout( async () => {
+		await obs_init_profile();
+		if (phoneIP) {
+			console.log('⏳ Waiting 3 seconds for OBS WebSocket server to initialize...');
+			update_obs_source_url(phoneIP);
+		}
 		await configure_audio_firefox_to_obs();
 	}, 3000);
 
@@ -185,6 +182,28 @@ async function remove_sink_virtual() {
     }
 }
 
+async function obs_init_profile(){
+	const obs = await obs_get_connection();
+    try {
+        const nw_profile = gvar.OBS_VIDEO.profile;
+        await obs.call('SetCurrentProfile', {
+            profileName: nw_profile
+        });
+        console.log(`New profile: ${nw_profile}`);
+
+        const nw_collec = gvar.OBS_VIDEO.scenes;
+        await obs.call('SetCurrentSceneCollection', {
+            sceneCollectionName: nw_collec
+        });
+        console.log(`New scene collection: ${nw_collec}`);
+
+    } catch (err) {
+        console.error('Cannot change profile or scene collection in OBS:', err.message);
+    } finally {
+        // Desconectar al terminar
+        await obs.disconnect();
+    }
+}
 
 //configure_audio_firefox_to_obs();
 //remove_sink_virtual();

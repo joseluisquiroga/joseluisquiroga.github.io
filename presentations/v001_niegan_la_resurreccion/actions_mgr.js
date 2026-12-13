@@ -494,11 +494,13 @@ async function get_topic(act){
 	}
 
 	const bib = act.tpc.bib;
+	let vhtm = null;
 	if(bib != null){
 		const bl_obj = await eval_biblang_command(bib);
 		bl_obj.fill_only_data = true;
 		const all_bibobj = await fill_verses(bl_obj);
-		console.log(all_bibobj);
+		vhtm = get_verses_html(all_bibobj);
+		//console.log(vhtm);
 	}
 
 	const txt = act.tpc.txt;
@@ -512,8 +514,12 @@ async function get_topic(act){
 	if(txt != null){
 		dv_txt = document.createElement('div');
 		dv_txt.id = txt_id;
-		dv_txt.className = 'point-item';
-		dv_txt.innerText = txt;
+		if(vhtm == null){
+			dv_txt.className = 'point-item';
+			dv_txt.innerText = txt;
+		} else {
+			dv_txt.innerHTML = vhtm;
+		}
 	}
 
 	if(img != null){
@@ -557,4 +563,16 @@ async function get_topic(act){
 
 	return dv_itm;
 }
+
+function get_verses_html(bib_arr){
+	let htm = "";
+	let ii = 0;
+	for(ii = 0; ii < bib_arr.length; ii++){
+		const bobj = bib_arr[ii];
+		htm += `<span class="verse-title">${bobj.vcit}</span><br>\n`
+		htm += `<span class="verse-text">${bobj.vtxt}</span><br>\n`
+	}
+	return htm;
+}
+
 

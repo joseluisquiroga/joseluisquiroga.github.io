@@ -1,0 +1,207 @@
+
+@font-face {
+	font-family: jlq_Bangers;
+	src: url(./fonts/Bangers-Regular.ttf);
+}
+
+@font-face {
+	font-family: jlq_DevineSwash;
+	src: url(./fonts/DevinneSwash.ttf);
+}
+
+@font-face {
+	font-family: jlq_Chicle;
+	src: url(./fonts/Chicle-Regular.ttf);
+}
+
+@font-face {
+	font-family: jlq_Cinzel;
+	src: url(./fonts/Cinzel.ttf);
+}
+
+@font-face {
+	font-family: jlq_Gentium;
+	src: url(./fonts/GentiumPlus-Regular.ttf);
+}
+
+
+
+body {
+	color: #ffffff;
+	background-color: #0000b0;
+}
+
+a {
+	color: #ffffff;
+	background-color: #0000b0;
+	text-decoration: none;
+}
+
+.barra_footer {
+	width: 100%;
+	height: 15vh;
+}
+
+.barra_joseluisquiroga {
+	font-family: jlq_Cinzel;
+	font-size: 5vw;
+	font-style: normal;
+	font-variant: normal;
+	border-radius: 0.2em;
+	width: 100%;
+	height: 15vh;
+	margin-bottom: 10vh;
+	display: inline-block;
+	align-items: center;
+	text-align: center;
+	justify-content: center;
+	color: #ffffff;
+	background-color: #000051;
+	//border: 1vw solid #ffffff;
+}
+
+.barra_todacarne {
+	font-family: jlq_Bangers;
+	font-size: 6vw;
+	font-style: normal;
+	font-variant: normal;
+	border-radius: 0.2em;
+	width: 100%;
+	height: 20vh;
+	display: inline-block;
+	align-items: center;
+	justify-content: center;
+	color: #00F600;
+	background-color: #000000;
+	//border: 1vw solid #ffffff;
+}
+
+.barra_todacarne_f2 {
+	font-size: 8vw;
+	//align-items: bottom;
+}
+
+.barra_comabiblia {
+	font-family: jlq_DevineSwash;
+	font-size: 5vw;
+	font-style: normal;
+	font-variant: normal;
+	border-radius: 0.2em;
+	width: 100%;
+	height: 20vh;
+	display: inline-block;
+	align-items: center;
+	justify-content: center;
+	color: #ffffff;
+	background-color: #000000;
+	//border: 1vw solid #ffffff;
+}
+
+.barra_comabiblia_f2 {
+	color: #FFFF00;
+	//align-items: bottom;
+}
+
+.barra_sibiblia {
+	font-family: jlq_Chicle;
+	font-size: 7vw;
+	font-style: normal;
+	font-variant: normal;
+	letter-spacing: 0.05em;
+	border-radius: 0.2em;
+	width: 100%;
+	height: 20vh;
+	display: inline-block;
+	align-items: center;
+	justify-content: center;
+	color: #00A933;
+	background-color: #000000;
+	//border: 1vw solid #ffffff;
+}
+
+.barra_sibiblia_f2 {
+	color: #2A6099;
+	//align-items: bottom;
+}
+
+.barra_sibiblia_f3 {
+	color: #ffffff;
+	//align-items: bottom;
+}
+
+.barra_sibiblia_f4 {
+	color: #FF860D;
+	//align-items: bottom;
+}
+
+.barra_info {
+	font-family: jlq_Gentium;
+	font-size: 7vw;
+	font-style: normal;
+	font-variant: normal;
+	letter-spacing: 0.05em;
+	border-radius: 0.2em;
+	width: 100%;
+	height: 20vh;
+	display: inline-block;
+	align-items: center;
+	justify-content: center;
+	color: #55a2ff;
+	background-color: #000000;
+	//border: 1vw solid #000000;
+}
+
+.cl_foto {
+	width: 100%;
+	height: 20vh;
+	display: inline-block;
+	align-items: center;
+	justify-content: center;
+}
+
+.simple_grid {
+	display: grid;
+	margin-top: 0.2em;
+	margin-bottom: 0.2em;
+	margin-left: 0.1em;
+	margin-right: 0.1em;
+	gap: 1vw 2vw;
+	grid-template-columns: 10fr;
+	grid-template-rows: auto;
+	border: 0.2vw solid #0000ff;
+	color: #ffffff;
+	background-color: #0000b0;
+}
+
+.data_grid {
+	display: grid;
+	margin-top: 0.2em;
+	margin-bottom: 0.2em;
+	margin-left: 0.1em;
+	margin-right: 0.1em;
+	gap: 0.1vw 0.1vw;
+	grid-template-columns: 5fr 9fr 5fr 9fr;
+	grid-template-rows: auto;
+	border: 0.2vw solid #ffffff;
+	color: #ffffff;
+	background-color: #000000;
+}
+
+.grid_item {
+	grid-column: auto;
+	grid-row: auto;
+	background-color: transparent;
+	color: #ffffff;
+	text-align: center;
+}
+
+.grid_item_all_col {
+	grid-column: 1 / -1;
+	grid-row: auto;
+	text-align: left;
+	color: #ffffff;
+}
+
+.item_border {
+	border: 0.2vw solid #ff5500;
+}
