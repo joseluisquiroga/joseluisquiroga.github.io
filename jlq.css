@@ -29,6 +29,10 @@
 body {
 	color: #ffffff;
 	background-color: #0000b0;
+	margin-top: 0vw;
+	margin-bottom: 0vw;
+	margin-left: 0vw;
+	margin-right: 0vw;
 }
 
 a {
@@ -42,16 +46,21 @@ a {
 	height: 15vh;
 }
 
+.inside_blk {
+	display: inline-block;
+}
+
 .barra_joseluisquiroga {
 	font-family: jlq_Cinzel;
-	font-size: 5vw;
+	font-size: 7vw;
 	font-style: normal;
 	font-variant: normal;
 	border-radius: 0.2em;
 	width: 100%;
-	height: 10vw;
-	margin-bottom: 10vw;
-	display: inline-block;
+	height: auto;
+	margin-top: 0vw;
+	margin-bottom: 0vw;
+	display: block;
 	align-items: center;
 	text-align: center;
 	justify-content: center;
@@ -60,14 +69,31 @@ a {
 	//border: 1vw solid #ffffff;
 }
 
-.barra_todacarne {
-	font-family: jlq_Bangers;
-	font-size: 6vw;
+.barra_presents {
+	font-family: jlq_Cinzel;
+	font-size: 7vw;
 	font-style: normal;
 	font-variant: normal;
 	border-radius: 0.2em;
 	width: 100%;
 	height: 10vw;
+	display: block;
+	align-items: center;
+	text-align: center;
+	justify-content: center;
+	color: #ffffff;
+	background-color: #0000b0;
+	//border: 1vw solid #ff0000;
+}
+
+.barra_todacarne {
+	font-family: jlq_Bangers;
+	font-size: 13vw;
+	font-style: normal;
+	font-variant: normal;
+	border-radius: 0.2em;
+	width: 100%;
+	height: auto;
 	display: inline-block;
 	align-items: center;
 	justify-content: center;
@@ -77,18 +103,18 @@ a {
 }
 
 .barra_todacarne_f2 {
-	font-size: 8vw;
+	font-size: 15vw;
 	//align-items: bottom;
 }
 
 .barra_comabiblia {
 	font-family: jlq_DevineSwash;
-	font-size: 5vw;
+	font-size: 10vw;
 	font-style: normal;
 	font-variant: normal;
 	border-radius: 0.2em;
 	width: 100%;
-	height: 10vw;
+	height: auto;
 	display: inline-block;
 	align-items: center;
 	justify-content: center;
@@ -104,23 +130,23 @@ a {
 
 .barra_sibiblia {
 	font-family: jlq_Chicle;
-	font-size: 7vw;
+	font-size: 13vw;
 	font-style: normal;
 	font-variant: normal;
 	letter-spacing: 0.05em;
 	border-radius: 0.2em;
 	width: 100%;
-	height: 10vw;
+	height: auto;
 	display: inline-block;
 	align-items: center;
 	justify-content: center;
-	color: #00A933;
+	color: #FFFF00;
 	background-color: #000000;
 	//border: 1vw solid #ffffff;
 }
 
 .barra_sibiblia_f2 {
-	color: #2A6099;
+	color: #3c94ff;
 	//align-items: bottom;
 }
 
@@ -130,19 +156,19 @@ a {
 }
 
 .barra_sibiblia_f4 {
-	color: #FF860D;
+	color: #ff0000;
 	//align-items: bottom;
 }
 
 .barra_info {
 	font-family: jlq_Gentium;
-	font-size: 7vw;
+	font-size: 10vw;
 	font-style: normal;
 	font-variant: normal;
 	letter-spacing: 0.05em;
 	border-radius: 0.2em;
 	width: 100%;
-	height: 10vw;
+	height: auto;
 	display: inline-block;
 	align-items: center;
 	justify-content: center;
@@ -204,4 +230,8 @@ a {
 
 .item_border {
 	border: 0.2vw solid #ff5500;
+}
+
+.cl_hidden {
+	display: none;
 }

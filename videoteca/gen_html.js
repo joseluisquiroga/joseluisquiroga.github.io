@@ -23,7 +23,7 @@ const HTML_HEAD = `
 
 		<meta name="description" content="Pagina personal de Jose Luis Quiroga.">
 		<meta name="author" content="Jose Luis Quiroga">
-		<link rel="icon" href="../foto_mia_01.JPG">
+		<link rel="icon" href="../foto_jlq/foto_mia_01.JPG">
 
 		<style>
 		.hebreo:lang(he) {

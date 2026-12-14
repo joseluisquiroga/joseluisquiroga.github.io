@@ -17,7 +17,7 @@
 
 		<meta name="description" content="Pagina personal de Jose Luis Quiroga.">
 		<meta name="author" content="Jose Luis Quiroga">
-		<link rel="icon" href="foto_mia_01.JPG">
+		<link rel="icon" href="./foto_jlq/foto_mia_01.JPG">
 
 		<style>
 		.hebreo:lang(he) {
@@ -30,33 +30,41 @@
 	</head>
 	<body>
 	
-	<div class="barra_joseluisquiroga">
+	<div id="id_joseluisquiroga" class="barra_joseluisquiroga">
 		<a class="barra_joseluisquiroga" href="./index.html">
 			JoseLuisQuiroga.com
 		</a>
 	</div>
+	<div id="id_presents" class="barra_presents">
+	</div>
 	<div class="simple_grid">
-		<div class="grid_item barra_todacarne">
+		<div id="id_todacarne" class="grid_item barra_todacarne">
 			<a class="barra_todacarne" href="https://todacarne.com" target="_blank">
 				<span class="barra_todacarne_f2">T</span>oda<span class="barra_todacarne_f2">C</span>arne.com
 			</a>
 		</div>
-		<div class="grid_item barra_comabiblia">
+		<div id="id_comabiblia" class="grid_item barra_comabiblia">
 			<a class="barra_comabiblia" href="https://comabiblia.com" target="_blank">
 				Coma<span class="barra_comabiblia_f2">Biblia</span>.com
 			</a>
 		</div>
-		<div class="grid_item barra_sibiblia">
+		<div id="id_sibiblia" class="grid_item barra_sibiblia">
 			<a class="barra_sibiblia" href="https://sibiblia.com" target="_blank">
 				Si<span class="barra_sibiblia_f2">Biblia</span><span class="barra_sibiblia_f3">.</span><span class="barra_sibiblia_f4">com</span>
 			</a>
 		</div>
-		<div class="grid_item barra_info">
+		<div id="id_info" class="grid_item barra_info">
 			<a class="barra_info" href="./info.html">Info</a>
 		</div>
 	</div>
 	<div class="barra_footer"></div>
 
+	<script type="module">
+		import * as act_mgr from './anima.js';
+		window.onload = function() {
+			act_mgr.start_actions();
+		}
+	</script>
 	</body>
 </html>
 
