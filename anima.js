@@ -1,4 +1,6 @@
 
+const DEBUG_SCROLL = false;
+
 const gvar = {};
 
 gsap.registerPlugin(SplitText);
@@ -22,10 +24,12 @@ export async function send_space_key(delay_ms = 0, elemento = document) {
 }
 
 function init_containers(){
+	let txt_presents = "Presents";
+	gvar.el_presents = document.getElementById('id_presents');
+
 	const animate = true;
 	if(animate){
 		gvar.el_joseluisquiroga = document.getElementById('id_joseluisquiroga');
-		gvar.el_presents = document.getElementById('id_presents');
 		gvar.el_todacarne = document.getElementById('id_todacarne');
 		gvar.el_comabiblia = document.getElementById('id_comabiblia');
 		gvar.el_sibiblia = document.getElementById('id_sibiblia');
@@ -40,12 +44,11 @@ function init_containers(){
 		console.log("IDIOMA");
 		console.log(gvar.lang);
 
-		let txt_presents = "Presents";
 		if(gvar.lang == "es"){
 			txt_presents = "Presenta";
 		}
-		gvar.el_presents.innerHTML = txt_presents;
 	}
+	gvar.el_presents.innerHTML = txt_presents;
 }
 
 export async function start_actions(){
@@ -101,6 +104,11 @@ function init_actions(){
 		a5: {
 			dst: gvar.el_info,
 			fnc: anim_info,
+			dtm: 600,
+		},
+		a6: {
+			dst: gvar.el_joseluisquiroga,
+			fnc: anim_finish,
 		},
 	};
 
@@ -109,26 +117,30 @@ function init_actions(){
 }
 
 async function anim_joseluisquiroga(act){
-	await anim_item(act);
+	await anim_item_1(act);
 }
 
 async function anim_todacarne(act){
-	await anim_item(act);
+	await anim_item_4(act);
 }
 
 async function anim_comabiblia(act){
-	await anim_item(act);
+	await anim_item_2(act);
 }
 
 async function anim_sibiblia(act){
-	await anim_item(act);
+	await anim_item_3(act);
 }
 
 async function anim_info(act){
-	await anim_item(act);
+	await anim_item_5(act);
 }
 
-async function anim_item(act){
+async function anim_finish(act){
+	gvar.el_joseluisquiroga.scrollIntoView({ behavior: 'smooth', block: 'center'});
+}
+
+async function anim_item_1(act){
 	if(act == null){ console.error(`act == null`); }
 	if(act.dst == null){ console.error(`act.dst == null`); }
 
@@ -136,17 +148,52 @@ async function anim_item(act){
 
 	itm.classList.remove('cl_hidden');
 	itm.scrollIntoView({ behavior: 'smooth', block: 'center'});
-	//act.dst.appendChild(itm);
 
-	/*let snd = gvar.sound.swoosh_01;
-	if(snd != null){
-		snd.currentTime = 0;
-		snd.play().catch(error => {
-			console.log("Audio failed:", error);
-		});
-	}*/
+	gsap.fromTo(itm,
+		{
+			x: -750,
+			y: -650,
+			scale: 0.5, opacity: 0,
+			//scale: 1, opacity: 1,
+		},
+		{
+			x: 0,
+			y: 0,
+			scale: 1, opacity: 1,
+			duration: 1, ease: "back.out(1.7)"
+		},
+	);
 
-	// Animación de entrada estilo Animate.css (Zoom/Bounce in)
+	console.log(itm.id);
+
+	let split = SplitText.create("#" + itm.id, {type:"chars,words,lines"});
+
+	let animation;
+	animation && animation.revert();
+	animation = gsap.from(split.chars,
+	{
+		x: -200,
+		y: 0,
+		opacity: 0,
+		rotation: 90,
+		duration: 2.7,
+		ease: "back",
+		stagger: 0.2,
+		onComplete: async function() {
+			if(act.dtm != null){ await send_space_key(act.dtm); }
+		},
+	},
+	);
+}
+
+async function anim_item_2(act){
+	if(act == null){ console.error(`act == null`); }
+	if(act.dst == null){ console.error(`act.dst == null`); }
+
+	let itm = act.dst;
+
+	itm.classList.remove('cl_hidden');
+	itm.scrollIntoView({ behavior: 'smooth', block: 'center'});
 
 	gsap.fromTo(itm,
 		{
@@ -166,26 +213,236 @@ async function anim_item(act){
 
 	console.log(itm.id);
 
+	let split = SplitText.create("#" + itm.id, {type:"chars,words,lines"});
 
+	gsap.set("#" + itm.id, {
+		perspective: 500,
+		perspectiveOrigin: "50% 50%",
+		transformStyle: "preserve-3d"
+	});
+
+	const tl = gsap.timeline();
+
+	/*
+	tl.from(
+		split.chars,
+		{
+			y: "random(-75, 75)",
+			x: "random(-150, 150)",
+			rotation: "random(0, 720)",
+			opacity: 0,
+			ease: "back.out",
+			duration: 1.8,
+			stagger: 0,
+		},
+		"dropIn"
+	);*/
+
+	// Add a rotating effect after drop in
+	tl.to(
+		split.chars,
+		{
+			transformOrigin: "50% 50% -30px",
+			rotationY: -360,
+			rotationX: 360,
+			rotation: 360,
+			ease: "elastic.inOut",
+			duration: 4,
+			stagger: 0.02,
+			onComplete: async function() {
+				if(act.dtm != null){ await send_space_key(act.dtm); }
+			},
+		},
+		0.2
+	);
+
+}
+
+async function anim_item_3(act){
+	if(act == null){ console.error(`act == null`); }
+	if(act.dst == null){ console.error(`act.dst == null`); }
+
+	let itm = act.dst;
+
+	itm.classList.remove('cl_hidden');
+	itm.scrollIntoView({ behavior: 'smooth', block: 'center'});
+
+	gsap.fromTo(itm,
+		{
+			x: -750,
+			y: -650,
+			scale: 0.5, opacity: 0,
+			//scale: 1, opacity: 1,
+		},
+		{
+			x: 0,
+			y: 0,
+			scale: 1, opacity: 1,
+			duration: 1, ease: "back.out(1.7)"
+		},
+	);
+
+
+	console.log(itm.id);
 
 	let split = SplitText.create("#" + itm.id, {type:"chars,words,lines"});
 
 	let animation;
 	animation && animation.revert();
-	animation = gsap.from(split.chars, {
-		x: -200,
-		y: 0,
+	animation = gsap.from(split.chars,
+	{
+		y: "random(-75, 75)",
+		x: "random(-150, 150)",
+		rotation: "random(0, 720)",
 		opacity: 0,
-		rotation: 90,
-		duration: 2.7,
-		ease: "back",
-		stagger: 0.2,
+		ease: "back.out",
+		duration: 2.5,
+		stagger: 0.02,
 		onComplete: async function() {
 			if(act.dtm != null){ await send_space_key(act.dtm); }
 		},
+    },
+	);
+}
+
+async function anim_item_4(act){
+	if(act == null){ console.error(`act == null`); }
+	if(act.dst == null){ console.error(`act.dst == null`); }
+
+	let itm = act.dst;
+
+	itm.classList.remove('cl_hidden');
+	itm.scrollIntoView({ behavior: 'smooth', block: 'center'});
+
+	console.log(itm.id);
+
+	const spl_sel = "#" + itm.id;
+	let split = SplitText.create(spl_sel, {type:"chars,words,lines"});
+
+	const tl = gsap.timeline();
+
+	const rough = "rough({ strength: 2, clamp: true })";
+
+	tl.set(spl_sel, { autoAlpha: 1 });
+
+	split.chars.forEach((char, ii) => {
+		// Drop in rotation
+		tl.fromTo(
+		char,
+		{
+			//transformOrigin: "center -96px",
+			y: -96,
+			z: 0.1,
+			//rotation: Math.random() < 0.5 ? 90 : -90,
+		},
+		{
+			y: 0,
+			ease: "bounce.out",
+			duration: 0.6,
+		},
+		0.2 + Math.random() * 0.6,
+		);
 	});
 
+	tl.to(
+	split.chars,
+	{
+		duration: 0,
+		onComplete: async function() {
+			if(act.dtm != null){ await send_space_key(act.dtm); }
+		},
+	},
+	1.3,
+	);
 }
+
+async function anim_item_5(act){
+	if(act == null){ console.error(`act == null`); }
+	if(act.dst == null){ console.error(`act.dst == null`); }
+
+	let itm = act.dst;
+
+	itm.classList.remove('cl_hidden');
+	itm.scrollIntoView({ behavior: 'smooth', block: 'center'});
+
+	console.log(itm.id);
+
+	const spl_sel = "#" + itm.id;
+	let split = SplitText.create(spl_sel, {type:"chars,words,lines"});
+
+	const tl = gsap.timeline();
+
+	const rough = "rough({ strength: 2, clamp: true })";
+
+	tl.set(spl_sel, { autoAlpha: 1 });
+
+	split.chars.forEach((char, ii) => {
+		// Drop in rotation
+		tl.fromTo(
+		char,
+		{
+			autoAlpha: 0,
+		},
+		{
+			autoAlpha: 1,
+			ease: rough,
+			duration: 3.6,
+		},
+		0.2 + Math.random() * 0.6,
+		);
+
+		/*
+		tl.fromTo(
+		char,
+		{
+			transformOrigin: "center -160px",
+			z: 0.1,
+			rotation: Math.random() < 0.5 ? 90 : -90,
+		},
+		{
+			rotation: 0,
+			ease: "elastic.out",
+			duration: 2.4,
+		},
+		0.3 + ii * 0.06,
+		);
+
+		// Bounce down
+		tl.to(
+		char,
+		{
+			y: 96,
+			ease: "bounce.out",
+			duration: 0.6,
+		},
+		3.4 + Math.random() * 0.6,
+		);
+
+		// Fade away
+		tl.to(
+		char,
+		{
+			autoAlpha: 0,
+			ease: rough,
+			duration: 0.6,
+		},
+		4.5 + Math.random(),
+		);
+		*/
+	});
+
+	tl.to(
+	split.chars,
+	{
+		duration: 0,
+		onComplete: async function() {
+			if(act.dtm != null){ await send_space_key(act.dtm); }
+		},
+	},
+	1.3,
+	);
+}
+
 
 async function do_next_action() {
 	if(gvar.id_actions == null){ console.error(`gvar.id_actions == null`); }
@@ -212,5 +469,28 @@ async function do_next_action() {
 	}
 
 	gvar.curr_idx++;
+}
+
+function scroll_to_top(dv_elem, dv_ref) {
+	if(DEBUG_SCROLL){ console.log("scroll_to_top " + dv_elem.id); }
+	if(dv_elem == null){ return; }
+	const rect = dv_elem.getBoundingClientRect();
+	let dv_content = dv_ref;
+	if(dv_content == null){
+		dv_content = document.getElementById("id_joseluisquiroga");
+	}
+	if(dv_content == null){
+		console.error("dv_content == null");
+		return;
+	}
+	const rect2 = dv_content.getBoundingClientRect();
+
+	const dist = (rect.top - rect2.top);
+	//dv_content.scrollBy(0, dist);
+	dv_content.scrollBy({
+		top: dist,
+		left: 0,
+		behavior: "smooth",
+	});
 }
 
