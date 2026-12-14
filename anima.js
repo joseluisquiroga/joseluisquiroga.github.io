@@ -67,6 +67,16 @@ export async function start_actions(){
 			ev1.preventDefault();
 			await do_next_action();
 		}
+		if(ev1.key === 'Escape'){
+			ev1.preventDefault();
+			if(gvar.gsap_tl != null){
+				gvar.gsap_tl.totalProgress(1);
+			}
+			if(gvar.gsap_imt != null){
+				gvar.gsap_imt.totalProgress(1);
+			}
+		}
+		// Escape
 	});
 
 	console.log(window.location.href);
@@ -168,9 +178,8 @@ async function anim_item_1(act){
 
 	let split = SplitText.create("#" + itm.id, {type:"chars,words,lines"});
 
-	let animation;
-	animation && animation.revert();
-	animation = gsap.from(split.chars,
+	gvar.gsap_imt && gvar.gsap_imt.revert();
+	gvar.gsap_imt = gsap.from(split.chars,
 	{
 		x: -200,
 		y: 0,
@@ -181,6 +190,8 @@ async function anim_item_1(act){
 		stagger: 0.2,
 		onComplete: async function() {
 			if(act.dtm != null){ await send_space_key(act.dtm); }
+			gvar.gsap_tl = null;
+			gvar.gsap_imt = null;
 		},
 	},
 	);
@@ -190,12 +201,15 @@ async function anim_item_2(act){
 	if(act == null){ console.error(`act == null`); }
 	if(act.dst == null){ console.error(`act.dst == null`); }
 
+	gvar.gsap_tl = gsap.timeline();
+
 	let itm = act.dst;
 
 	itm.classList.remove('cl_hidden');
 	itm.scrollIntoView({ behavior: 'smooth', block: 'center'});
 
-	gsap.fromTo(itm,
+	gvar.gsap_imt && gvar.gsap_imt.revert();
+	gvar.gsap_imt = gsap.fromTo(itm,
 		{
 			x: -750,
 			y: -650,
@@ -221,10 +235,8 @@ async function anim_item_2(act){
 		transformStyle: "preserve-3d"
 	});
 
-	const tl = gsap.timeline();
-
 	/*
-	tl.from(
+	gvar.gsap_tl.from(
 		split.chars,
 		{
 			y: "random(-75, 75)",
@@ -239,7 +251,7 @@ async function anim_item_2(act){
 	);*/
 
 	// Add a rotating effect after drop in
-	tl.to(
+	gvar.gsap_tl.to(
 		split.chars,
 		{
 			transformOrigin: "50% 50% -30px",
@@ -251,6 +263,8 @@ async function anim_item_2(act){
 			stagger: 0.02,
 			onComplete: async function() {
 				if(act.dtm != null){ await send_space_key(act.dtm); }
+				gvar.gsap_tl = null;
+				gvar.gsap_imt = null;
 			},
 		},
 		0.2
@@ -267,7 +281,8 @@ async function anim_item_3(act){
 	itm.classList.remove('cl_hidden');
 	itm.scrollIntoView({ behavior: 'smooth', block: 'center'});
 
-	gsap.fromTo(itm,
+	gvar.gsap_imt && gvar.gsap_imt.revert();
+	gvar.gsap_imt = gsap.fromTo(itm,
 		{
 			x: -750,
 			y: -650,
@@ -287,9 +302,8 @@ async function anim_item_3(act){
 
 	let split = SplitText.create("#" + itm.id, {type:"chars,words,lines"});
 
-	let animation;
-	animation && animation.revert();
-	animation = gsap.from(split.chars,
+	gvar.gsap_imt && gvar.gsap_imt.revert();
+	gvar.gsap_imt = gsap.from(split.chars,
 	{
 		y: "random(-75, 75)",
 		x: "random(-150, 150)",
@@ -300,6 +314,8 @@ async function anim_item_3(act){
 		stagger: 0.02,
 		onComplete: async function() {
 			if(act.dtm != null){ await send_space_key(act.dtm); }
+			gvar.gsap_tl = null;
+			gvar.gsap_imt = null;
 		},
     },
 	);
@@ -308,6 +324,8 @@ async function anim_item_3(act){
 async function anim_item_4(act){
 	if(act == null){ console.error(`act == null`); }
 	if(act.dst == null){ console.error(`act.dst == null`); }
+
+	gvar.gsap_tl = gsap.timeline();
 
 	let itm = act.dst;
 
@@ -319,15 +337,14 @@ async function anim_item_4(act){
 	const spl_sel = "#" + itm.id;
 	let split = SplitText.create(spl_sel, {type:"chars,words,lines"});
 
-	const tl = gsap.timeline();
 
 	const rough = "rough({ strength: 2, clamp: true })";
 
-	tl.set(spl_sel, { autoAlpha: 1 });
+	gvar.gsap_tl.set(spl_sel, { autoAlpha: 1 });
 
 	split.chars.forEach((char, ii) => {
 		// Drop in rotation
-		tl.fromTo(
+		gvar.gsap_tl.fromTo(
 		char,
 		{
 			//transformOrigin: "center -96px",
@@ -344,12 +361,14 @@ async function anim_item_4(act){
 		);
 	});
 
-	tl.to(
+	gvar.gsap_tl.to(
 	split.chars,
 	{
 		duration: 0,
 		onComplete: async function() {
 			if(act.dtm != null){ await send_space_key(act.dtm); }
+			gvar.gsap_tl = null;
+			gvar.gsap_imt = null;
 		},
 	},
 	1.3,
@@ -359,6 +378,8 @@ async function anim_item_4(act){
 async function anim_item_5(act){
 	if(act == null){ console.error(`act == null`); }
 	if(act.dst == null){ console.error(`act.dst == null`); }
+
+	gvar.gsap_tl = gsap.timeline();
 
 	let itm = act.dst;
 
@@ -370,15 +391,13 @@ async function anim_item_5(act){
 	const spl_sel = "#" + itm.id;
 	let split = SplitText.create(spl_sel, {type:"chars,words,lines"});
 
-	const tl = gsap.timeline();
-
 	const rough = "rough({ strength: 2, clamp: true })";
 
-	tl.set(spl_sel, { autoAlpha: 1 });
+	gvar.gsap_tl.set(spl_sel, { autoAlpha: 1 });
 
 	split.chars.forEach((char, ii) => {
 		// Drop in rotation
-		tl.fromTo(
+		gvar.gsap_tl.fromTo(
 		char,
 		{
 			autoAlpha: 0,
@@ -392,7 +411,7 @@ async function anim_item_5(act){
 		);
 
 		/*
-		tl.fromTo(
+		gvar.gsap_tl.fromTo(
 		char,
 		{
 			transformOrigin: "center -160px",
@@ -408,7 +427,7 @@ async function anim_item_5(act){
 		);
 
 		// Bounce down
-		tl.to(
+		gvar.gsap_tl.to(
 		char,
 		{
 			y: 96,
@@ -419,7 +438,7 @@ async function anim_item_5(act){
 		);
 
 		// Fade away
-		tl.to(
+		gvar.gsap_tl.to(
 		char,
 		{
 			autoAlpha: 0,
@@ -431,12 +450,14 @@ async function anim_item_5(act){
 		*/
 	});
 
-	tl.to(
+	gvar.gsap_tl.to(
 	split.chars,
 	{
 		duration: 0,
 		onComplete: async function() {
 			if(act.dtm != null){ await send_space_key(act.dtm); }
+			gvar.gsap_tl = null;
+			gvar.gsap_imt = null;
 		},
 	},
 	1.3,
