@@ -24,6 +24,8 @@ export async function send_space_key(delay_ms = 0, elemento = document) {
 }
 
 function init_containers(){
+	gvar.starting = true;
+
 	let txt_presents = "Presents";
 	gvar.el_presents = document.getElementById('id_presents');
 
@@ -34,11 +36,6 @@ function init_containers(){
 		gvar.el_comabiblia = document.getElementById('id_comabiblia');
 		gvar.el_sibiblia = document.getElementById('id_sibiblia');
 		gvar.el_info = document.getElementById('id_info');
-
-		gvar.el_todacarne.classList.add('cl_hidden');
-		gvar.el_comabiblia.classList.add('cl_hidden');
-		gvar.el_sibiblia.classList.add('cl_hidden');
-		gvar.el_info.classList.add('cl_hidden');
 
 		gvar.lang = navigator.language.substring(0,2);
 		console.log("IDIOMA");
@@ -51,7 +48,29 @@ function init_containers(){
 	gvar.el_presents.innerHTML = txt_presents;
 }
 
+function stop_anima(){
+	gvar.no_anima = true;
+
+	if(gvar.gsap_tl != null){
+		gvar.gsap_tl.totalProgress(1);
+	}
+	if(gvar.gsap_imt != null){
+		gvar.gsap_imt.totalProgress(1);
+	}
+
+	gvar.el_todacarne.classList.remove('cl_hidden');
+	gvar.el_comabiblia.classList.remove('cl_hidden');
+	gvar.el_sibiblia.classList.remove('cl_hidden');
+	gvar.el_info.classList.remove('cl_hidden');
+}
+
 export async function start_actions(){
+	document.addEventListener('click', async function(ev1) {
+		if(gvar.starting){
+			ev1.preventDefault();
+			stop_anima();
+		}
+	});
 	document.addEventListener('keydown', async function(ev1) {
 		if(ev1.code === 'Space'){
 			ev1.preventDefault();
@@ -59,24 +78,18 @@ export async function start_actions(){
 			//do_next();
 			await do_next_action();
 		}
-		if(ev1.key === 'ArrowLeft'){
+		else if(ev1.key === 'ArrowLeft'){
 			ev1.preventDefault();
 			await do_next_action(true);
 		}
-		if(ev1.key === 'ArrowRight'){
+		else if(ev1.key === 'ArrowRight'){
 			ev1.preventDefault();
 			await do_next_action();
 		}
-		if(ev1.key === 'Escape'){
+		else {
 			ev1.preventDefault();
-			if(gvar.gsap_tl != null){
-				gvar.gsap_tl.totalProgress(1);
-			}
-			if(gvar.gsap_imt != null){
-				gvar.gsap_imt.totalProgress(1);
-			}
+			stop_anima();
 		}
-		// Escape
 	});
 
 	console.log(window.location.href);
@@ -131,6 +144,7 @@ async function anim_joseluisquiroga(act){
 }
 
 async function anim_todacarne(act){
+	gvar.starting = false;
 	await anim_item_4(act);
 }
 
@@ -151,6 +165,7 @@ async function anim_finish(act){
 }
 
 async function anim_item_1(act){
+	if(gvar.no_anima){ return; }
 	if(act == null){ console.error(`act == null`); }
 	if(act.dst == null){ console.error(`act.dst == null`); }
 
@@ -198,6 +213,7 @@ async function anim_item_1(act){
 }
 
 async function anim_item_2(act){
+	if(gvar.no_anima){ return; }
 	if(act == null){ console.error(`act == null`); }
 	if(act.dst == null){ console.error(`act.dst == null`); }
 
@@ -273,6 +289,7 @@ async function anim_item_2(act){
 }
 
 async function anim_item_3(act){
+	if(gvar.no_anima){ return; }
 	if(act == null){ console.error(`act == null`); }
 	if(act.dst == null){ console.error(`act.dst == null`); }
 
@@ -322,6 +339,7 @@ async function anim_item_3(act){
 }
 
 async function anim_item_4(act){
+	if(gvar.no_anima){ return; }
 	if(act == null){ console.error(`act == null`); }
 	if(act.dst == null){ console.error(`act.dst == null`); }
 
@@ -376,6 +394,7 @@ async function anim_item_4(act){
 }
 
 async function anim_item_5(act){
+	if(gvar.no_anima){ return; }
 	if(act == null){ console.error(`act == null`); }
 	if(act.dst == null){ console.error(`act.dst == null`); }
 
