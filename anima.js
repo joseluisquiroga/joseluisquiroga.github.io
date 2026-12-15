@@ -62,6 +62,14 @@ function stop_anima(){
 	gvar.el_comabiblia.classList.remove('cl_hidden');
 	gvar.el_sibiblia.classList.remove('cl_hidden');
 	gvar.el_info.classList.remove('cl_hidden');
+
+	activate_timer();
+}
+
+function activate_timer(){
+	const reloadTimer = setTimeout(() => {
+		window.location.reload();
+	}, 20000);
 }
 
 export async function start_actions(){
@@ -72,6 +80,10 @@ export async function start_actions(){
 		}
 	});
 	document.addEventListener('keydown', async function(ev1) {
+		if(ev1.key === 'F5'){
+			return;
+		}
+
 		if(ev1.code === 'Space'){
 			ev1.preventDefault();
 
@@ -86,7 +98,7 @@ export async function start_actions(){
 			ev1.preventDefault();
 			await do_next_action();
 		}
-		else {
+		else if(! ev1.ctrlKey) {
 			ev1.preventDefault();
 			stop_anima();
 		}
@@ -145,7 +157,8 @@ async function anim_joseluisquiroga(act){
 
 async function anim_todacarne(act){
 	gvar.starting = false;
-	await anim_item_4(act);
+	//await anim_item_4(act);
+	await anim_item_6(act);
 }
 
 async function anim_comabiblia(act){
@@ -162,6 +175,7 @@ async function anim_info(act){
 
 async function anim_finish(act){
 	gvar.el_joseluisquiroga.scrollIntoView({ behavior: 'smooth', block: 'center'});
+	activate_timer();
 }
 
 async function anim_item_1(act){
@@ -467,6 +481,58 @@ async function anim_item_5(act){
 		4.5 + Math.random(),
 		);
 		*/
+	});
+
+	gvar.gsap_tl.to(
+	split.chars,
+	{
+		duration: 0,
+		onComplete: async function() {
+			if(act.dtm != null){ await send_space_key(act.dtm); }
+			gvar.gsap_tl = null;
+			gvar.gsap_imt = null;
+		},
+	},
+	1.3,
+	);
+}
+
+async function anim_item_6(act){
+	if(gvar.no_anima){ return; }
+	if(act == null){ console.error(`act == null`); }
+	if(act.dst == null){ console.error(`act.dst == null`); }
+
+	gvar.gsap_tl = gsap.timeline();
+
+	let itm = act.dst;
+
+	itm.classList.remove('cl_hidden');
+	itm.scrollIntoView({ behavior: 'smooth', block: 'center'});
+
+	console.log(itm.id);
+
+	const spl_sel = "#" + itm.id;
+	let split = SplitText.create(spl_sel, {type:"chars,words,lines"});
+
+	const rough = "rough({ strength: 2, clamp: true })";
+
+	gvar.gsap_tl.set(spl_sel, { autoAlpha: 1 });
+
+	split.chars.forEach((char, ii) => {
+		gvar.gsap_tl.fromTo(
+		char,
+		{
+			transformOrigin: "center -160px",
+			z: 0.1,
+			rotation: Math.random() < 0.5 ? 90 : -90,
+		},
+		{
+			rotation: 0,
+			ease: "elastic.out",
+			duration: 2.4,
+		},
+		0.3 + ii * 0.06,
+		);
 	});
 
 	gvar.gsap_tl.to(
